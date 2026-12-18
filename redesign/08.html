@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=375">
+<title>08 録音 · Canoe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=EB+Garamond:wght@400;500;600&family=Nunito:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/canoe.css?v=1797590886">
+</head>
+<body>
+<main class="s bg-flat" data-screen="rec">
+  <div class="sb" aria-hidden="true"><span>9:41</span><span class="sb-ic"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.4 0 4.6.9 6.2 2.5l1.2-1.2A10.4 10.4 0 0 0 8 .4 10.4 10.4 0 0 0 .6 3.5l1.2 1.2A8.7 8.7 0 0 1 8 2.2zm0 3.4c1.5 0 2.8.6 3.8 1.5L13 5.9A7 7 0 0 0 8 3.8a7 7 0 0 0-5 2.1l1.2 1.2A5.3 5.3 0 0 1 8 5.6zM8 9l2-2a2.9 2.9 0 0 0-4 0z"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2"/><rect x="24" y="4" width="1.5" height="4" rx=".75" opacity=".4"/></svg></span></div>
+  <div class="hi" aria-hidden="true"></div>
+  <div class="rhead">
+    <a class="icon-btn" href="05.html" aria-label="録音パターンへ戻る" data-en-label="Back to recordings"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.9998 19.92L8.47984 13.4C7.70984 12.63 7.70984 11.37 8.47984 10.6L14.9998 4.07996" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></a>
+    <div class="tt"><span class="title-l" id="nm"></span><span class="body-s muted" id="sub"></span></div>
+    <div class="pn"><b id="pn"></b><span id="of"></span></div>
+  </div>
+  <nav class="seg" id="tog" style="margin:8px 16px 0" aria-label="パート" data-en-label="Part"></nav>
+  <section class="pbar">
+    <div class="segs" id="segs"></div>
+    <span class="pimg"><img id="img" alt="このページのイラスト" data-en-alt="Illustration for this page"></span>
+  </section>
+  <div class="rtext" id="paper" tabindex="0" aria-label="朗読テキスト" data-en-label="Text to read"></div>
+  <div class="dock" id="dock"></div>
+
+  <div class="scrim" id="d-reset" style="display:none">
+    <div class="dialog" role="alertdialog" aria-labelledby="rsT">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <h2 class="title-l" id="rsT" data-en="Reset this recording?">録音した音声をリセットして<br>よろしいですか？</h2>
+        <p class="body-m muted" id="d-reset-p"></p>
+      </div>
+      <div class="row2" style="align-self:stretch">
+        <a class="btn-outline" href="#" data-close="reset-cancel" data-en="Cancel">キャンセル</a>
+        <a class="btn-danger" href="#" data-close="reset-ok" data-en="Reset">リセットする</a>
+      </div>
+    </div>
+  </div>
+  <div class="scrim" id="d-nomic" style="display:none">
+    <div class="dialog" role="alertdialog" aria-labelledby="nmT">
+      <span style="width:64px;height:64px;border-radius:9999px;background:var(--surface-container);color:var(--primary-light);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px #D9B46A66"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16 6.3V6C16 3.79 14.21 2 12 2C9.79 2 8 3.79 8 6V11" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M9.04004 14.19C9.77004 15 10.83 15.5 12 15.5C14.21 15.5 16 13.71 16 11.5V11" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M6.78003 16.95C8.15003 18.22 9.98003 19 12 19C16.22 19 19.65 15.57 19.65 11.35V9.65002" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M4.3501 9.65002V11.35C4.3501 12.41 4.5601 13.41 4.9501 14.33" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M20.0699 2.84003L3.92993 18.99" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M11 3V6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M12 19V22" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <h2 class="title-l" id="nmT" data-en="Microphone access<br>is not allowed">マイクへのアクセスが<br>許可されていません</h2>
+        <p class="body-m muted" data-en="Please allow microphone access in Settings.">設定からマイクへのアクセスを<br>許可してください。</p>
+      </div>
+      <div class="row2" style="align-self:stretch">
+        <a class="btn-outline" href="#" data-close="nomic" data-en="Later">あとで</a>
+        <a class="btn" style="padding:0 16px" href="#" data-close="nomic" data-en="Open Settings">設定を開く</a>
+      </div>
+    </div>
+  </div>
+  <div class="scrim" id="d-over" style="display:none">
+    <div class="dialog" role="alertdialog" aria-labelledby="ovT">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <h2 class="title-l" id="ovT" data-en="Recording time is full">録音時間の上限に達しました</h2>
+        <p class="body-m muted" data-en="Each scenario can hold up to 30 minutes in total. Retake longer pages to make room.">シナリオ全体で録音できるのは30分までです。長いページを撮り直して、時間をあけてください。</p>
+      </div>
+      <a class="btn" style="align-self:stretch" href="#" data-close="over" data-en="OK">OK</a>
+    </div>
+  </div>
+  <script>
+(function () {
+  var D = {"s1": {"1": [["cue", "鉄の扉をたたくおと・ねこのなきごえ", "Knocking on an iron door · a cat meows"], ["t", "私は{N}の{G}。", "I am {N}’s {G}."], ["t", "{N}には生きるために大切なことは、いっぱい教えてあげたい。", "I want to teach {N} so many things that matter in life."], ["t", "初めは難しくても、大丈夫。", "Even if it’s hard at first, it’s okay."], ["t", "合言葉はそう", "Our magic words are…"]], "2": [["t", "せーの、ジャンプ！", "Ready, set, jump!"], ["cue", "ねこのなきごえ", "A cat meows"]], "3": [["t", "最初は、屋根の上ジャンプ！", "First, a jump over the rooftops!"], ["t", "この高さは怖いよね。", "It’s scary up this high, isn’t it?"], ["t", "大丈夫、{G}はそこについてるからね。", "It’s okay, {G} is right there with you."], ["t", "{N}、勇気を出して！", "{N}, be brave!"]], "4": [["t", "助けたい気持ちをぐっと耐えていると、", "I held back from helping, and then"], ["t", "{N}がせーの、ジャンプ！", "{N} went: ready, set, jump!"], ["cue", "あしおと・ねこのなきごえ", "Footsteps · a cat meows"], ["t", "すごい、飛べたね。", "Wow, you made it!"]], "5": [["t", "次は塀の登り方。", "Next, how to climb a wall."], ["t", "{N}には、まだ早いかもしれないよ。", "It may be too soon for {N}."], ["t", "でも、{N}ならきっとできるはずよ。", "But I know {N} can do it."]], "6": [["cue", "じゃんぷのおと・ねこのなきごえ", "A jump · a cat meows"], ["cue", "もういちど、じゃんぷのおと・ねこのなきごえ", "Another jump · a cat meows"], ["t", "{N}は、何度も失敗した。", "{N} failed again and again."], ["t", "もう見ていられない……！", "I can’t bear to watch…!"], ["t", "今すぐ助けたい……！でも……", "I want to help right now…! But…"]], "7": [["t", "{N}は、少しずつ大きく飛べるようになって、ついに……。", "Little by little {N} jumped farther, and at last…"], ["t", "せーの、ジャーンプ！", "Ready, set, juuump!"], ["cue", "着地のおと・ねこのなきごえ", "A landing · a cat meows"]], "8": [["t", "{N}、とってもかっこよかったよ。", "{N}, you were so cool."], ["t", "あんなに小さかったのに", "You were so small,"], ["t", "こんなに立派になって。", "and now look how you’ve grown."], ["t", "{N}大好きよ。", "I love you, {N}."]], "9": [["t", "最後に教えるのは、魚の捕まえ方。", "The last thing I’ll teach is how to catch a fish."], ["t", "これができたらもう一人前。", "Once you can do this, you’re all grown up."], ["t", "嬉しいけど寂しい、不思議な気持ち。", "Happy and a little sad, a strange feeling."], ["t", "{N}、お魚捕まえたい？", "{N}, do you want to catch a fish?"]], "10": [["cue", "魚がおよぐ音", "A fish swimming"], ["t", "池にやってくると、そこに見たこともない大きな魚。", "At the pond was a huge fish we had never seen."], ["t", "{N}は、キラキラして魚を見た。", "{N} looked at the fish with shining eyes."], ["t", "{N}、挑戦したいの？", "{N}, do you want to try?"]], "11": [["t", "私たちは力を合わせ、何度も何度もジャンプ。", "Together we jumped again and again."], ["t", "でもなかなか捕まえられない。", "But it was hard to catch."], ["t", "最後の力をふり絞って。", "With the last of our strength…"]], "12": [["t", "いくよ。よし、いまだ。", "Here we go. Okay, now!"], ["t", "せーの、じゃんぷ", "Ready, set, jump"], ["cue", "池に飛び込む音・ねこのなきごえ", "A splash into the pond · a cat meows"]], "13": [["t", "{N}の捕まえた大きな魚をみて私は、胸がいっぱいになった。", "Seeing the big fish {N} caught, my heart was full."], ["cue", "ねこのなきごえ", "A cat meows"], ["t", "まさか、この日が来るなんて。{N}、大きくなったね。", "I never thought this day would come. {N}, you’ve grown so big."], ["t", "{G}は{N}の{G}になれ、とっても幸せ。", "{G} is so happy to be {N}’s {G}."], ["t", "{N}、生まれてきてくれてありがとう。", "{N}, thank you for being born."]]}, "q": ["ママのたのしかったことはなに？", "ママの一番好きな食べ物はなに？", "ママがこれまでいちばんがんばったことは何？", "ママがこれまで一番綺麗だなって思ったことはなに？", "ママがこれまで、いちばんかんどうしたことはなに？", "ママがこれまで一番嬉しかったことはなに？", "ママがこれまでいちばんたのしかったことは何？", "ママがこれまでいちばんつらかったことは何？", "ママがこれまでいちばんわらったことは何？", "ママにとって大切な事は何？", "しあわせな人生を過ごすためにたいせつなことをおしえて", "ママにとってこの世界はどんな世界？", "ママがずっと未来の僕たちの家族に伝えたいことは何？"], "qen": ["What was fun for you, Mom?", "What’s your favorite food, Mom?", "What have you worked hardest at, Mom?", "What’s the most beautiful thing you’ve seen, Mom?", "What has moved you the most, Mom?", "When were you happiest, Mom?", "What was the most fun you’ve had, Mom?", "What was the hardest time for you, Mom?", "When did you laugh the most, Mom?", "What matters most to you, Mom?", "Tell me what matters for a happy life.", "What kind of world is this for you, Mom?", "What do you want to tell our family far in the future, Mom?"]}, I = {"back": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M14.9998 19.92L8.47984 13.4C7.70984 12.63 7.70984 11.37 8.47984 10.6L14.9998 4.07996\" stroke-width=\"1.5\" stroke-miterlimit=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>", "mic": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M12 15.5C14.21 15.5 16 13.71 16 11.5V6C16 3.79 14.21 2 12 2C9.79 2 8 3.79 8 6V11.5C8 13.71 9.79 15.5 12 15.5Z\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M4.3501 9.65002V11.35C4.3501 15.57 7.7801 19 12.0001 19C16.2201 19 19.6501 15.57 19.6501 11.35V9.65002\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M10.6101 6.43C11.5101 6.1 12.4901 6.1 13.3901 6.43\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M11.2 8.55001C11.73 8.41001 12.28 8.41001 12.81 8.55001\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M12 19V22\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>", "stop": "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M9.3 21H14.7C19.2 21 21 19.2 21 14.7V9.3C21 4.8 19.2 3 14.7 3H9.3C4.8 3 3 4.8 3 9.3V14.7C3 19.2 4.8 21 9.3 21Z\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>", "play": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 12V8.44002C4 4.02002 7.13 2.21002 10.96 4.42002L14.05 6.20002L17.14 7.98002C20.97 10.19 20.97 13.81 17.14 16.02L14.05 17.8L10.96 19.58C7.13 21.79 4 19.98 4 15.56V12Z\" stroke-width=\"1.5\" stroke-miterlimit=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>", "retry": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M9.11008 5.08002C9.98008 4.82002 10.9401 4.65002 12.0001 4.65002C16.7901 4.65002 20.6701 8.53002 20.6701 13.32C20.6701 18.11 16.7901 21.99 12.0001 21.99C7.21008 21.99 3.33008 18.11 3.33008 13.32C3.33008 11.54 3.87008 9.88002 4.79008 8.50002\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M7.87012 5.32L10.7601 2\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M7.87012 5.31995L11.2401 7.77995\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>", "skip": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M14.4302 5.93005L20.5002 12.0001L14.4302 18.0701\" stroke-width=\"1.5\" stroke-miterlimit=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M3.5 12H20.33\" stroke-width=\"1.5\" stroke-miterlimit=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>", "check": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M5 12.5L10 17.5L19 7.5\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>", "book": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M22 16.7399V4.66994C22 3.46994 21.02 2.57994 19.83 2.67994H19.77C17.67 2.85994 14.48 3.92994 12.7 5.04994L12.53 5.15994C12.24 5.33994 11.76 5.33994 11.47 5.15994L11.22 5.00994C9.44 3.89994 6.26 2.83994 4.16 2.66994C2.97 2.56994 2 3.46994 2 4.65994V16.7399C2 17.6999 2.78 18.5999 3.74 18.7199L4.03 18.7599C6.2 19.0499 9.55 20.1499 11.47 21.1999L11.51 21.2199C11.78 21.3699 12.21 21.3699 12.47 21.2199C14.39 20.1599 17.75 19.0499 19.93 18.7599L20.26 18.7199C21.22 18.5999 22 17.6999 22 16.7399Z\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M12 5.48999V20.49\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M7.75 8.48999H5.5\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M8.5 11.49H5.5\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>", "talk": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M17 9C17 12.87 13.64 16 9.5 16L8.57001 17.12L8.02 17.78C7.55 18.34 6.65 18.22 6.34 17.55L5 14.6C3.18 13.32 2 11.29 2 9C2 5.13 5.36 2 9.5 2C12.52 2 15.13 3.67001 16.3 6.07001C16.75 6.96001 17 7.95 17 9Z\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M22.0001 12.86C22.0001 15.15 20.8201 17.1801 19.0001 18.4601L17.6601 21.41C17.3501 22.08 16.4501 22.2101 15.9801 21.6401L14.5001 19.86C12.0801 19.86 9.92007 18.7901 8.57007 17.1201L9.50006 16.0001C13.6401 16.0001 17.0001 12.8701 17.0001 9.00006C17.0001 7.95006 16.7501 6.96007 16.3001 6.07007C19.5701 6.82007 22.0001 9.58005 22.0001 12.86Z\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M7 9H12\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>", "micoff": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M16 6.3V6C16 3.79 14.21 2 12 2C9.79 2 8 3.79 8 6V11\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M9.04004 14.19C9.77004 15 10.83 15.5 12 15.5C14.21 15.5 16 13.71 16 11.5V11\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M6.78003 16.95C8.15003 18.22 9.98003 19 12 19C16.22 19 19.65 15.57 19.65 11.35V9.65002\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M4.3501 9.65002V11.35C4.3501 12.41 4.5601 13.41 4.9501 14.33\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M20.0699 2.84003L3.92993 18.99\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M11 3V6\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M12 19V22\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>"};
+  var q = new URLSearchParams(location.search), lang = q.get('lang') === 'en' ? 'en' : 'ja', E = lang === 'en';
+  var CFG = {
+    '':        { name: ['パパの朗読', 'Dad’s reading'],  sc: 1, part: null, p: 7,  st: 'idle', rec: 6 },
+    'mama':    { name: ['ママの朗読', 'Mom’s reading'],  sc: 1, part: null, p: 1,  st: 'done', rec: 13 },
+    'q':       { name: ['パパとゆうと', 'Dad and Yuto'], sc: 2, part: 'q',  p: 5,  st: 'idle', rec: 4 },
+    'a':       { name: ['ママとゆうと', 'Mom and Yuto'], sc: 2, part: 'a',  p: 1,  st: 'idle', rec: 0 },
+    'both':    { name: ['パパとママ', 'Dad and Mom'],     sc: 2, part: 'q',  p: 1,  st: 'done', rec: 13 },
+    'partial': { name: ['ママとゆうと', 'Mom and Yuto'], sc: 2, part: 'a',  p: 10, st: 'idle', rec: 9 }
+  };
+  var m = q.get('m') || ''; var c = CFG[m] || CFG[''];
+  var S = { p: +(q.get('p') || c.p), part: c.part, st: c.st, rec: c.rec, t: 0, dur: 34, used: 162, timer: null };
+  var st0 = q.get('s'), dlg = null;
+  if (st0 === 'recording') S.st = 'recording', S.t = 23;
+  else if (st0 === 'done') S.st = 'done';
+  else if (st0 === 'playing') S.st = 'playing', S.t = 12;
+  else if (st0 === 'reset') S.st = 'done', dlg = 'reset';
+  else if (st0 === 'nomic') S.st = 'idle', dlg = 'nomic';
+  else if (st0 === 'over') S.st = 'idle', S.used = 1800, dlg = 'over';
+  if (q.get('p') && S.st !== 'idle') S.rec = Math.max(S.rec, S.p);
+  var LIMIT = 1800;
+  var T = {
+    ja: { of: ' / 13ページ', left: 'シナリオ全体の残り', recing: '録音中　全体の残り', thisp: 'このページの録音', playing: '再生中',
+          start: '録音をはじめる', stop: '読み終わったら止める', play: '再生', pause: '停止', retake: '撮り直す', next: '次のページへ', finish: '録音を完了する',
+          qp: '質問者パート', ap: '回答者パート', ask: '質問', free: 'お子さまの質問に、自由に答えてください。', s1: 'シナリオ1 · 朗読', s2: 'シナリオ2 · 対話',
+          page: 'ページ', recd: '録音済み', N: '名前', G: '保護者名' },
+    en: { of: ' / 13 pages', left: 'Time left for this scenario', recing: 'Recording · time left', thisp: 'This page', playing: 'Playing',
+          start: 'Start recording', stop: 'Stop when you finish reading', play: 'Play', pause: 'Stop', retake: 'Retake', next: 'Next page', finish: 'Finish recording',
+          qp: 'Questions', ap: 'Answers', ask: 'Question', free: 'Answer your child’s question freely, in your own words.', s1: 'Scenario 1 · Read aloud', s2: 'Scenario 2 · Dialogue',
+          page: 'Page', recd: 'Recorded', N: 'Name', G: 'Guardian' }
+  }[lang];
+  function mmss(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  function L(u) { return u + (u.indexOf('?') < 0 ? '?' : '&') + 'lang=' + lang; }
+  function ph(s) { return s.replace(/\{N\}/g, '<span class="ph">' + T.N + '</span>').replace(/\{G\}/g, '<span class="ph">' + T.G + '</span>'); }
+  function $(id) { return document.getElementById(id); }
+
+  function render() {
+    $('nm').textContent = c.name[E ? 1 : 0];
+    $('sub').innerHTML = (c.sc === 1 ? T.s1 : T.s2);
+    $('pn').textContent = S.p; $('of').textContent = T.of;
+    var segs = '';
+    for (var i = 1; i <= 13; i++) segs += '<a href="#" data-p="' + i + '" class="' + (i === S.p ? 'c' : (i <= S.rec ? 'd' : '')) + '" aria-label="' + T.page + ' ' + i + '"><i></i></a>';
+    $('segs').innerHTML = segs;
+    $('img').src = 'assets/pg' + ('0' + S.p).slice(-2) + '.jpg';
+    var tg = $('tog');
+    if (c.sc === 2) {
+      tg.style.display = '';
+      tg.innerHTML = '<a href="#" data-part="q"' + (S.part === 'q' ? ' aria-current="true"' : '') + '>' + T.qp + '</a><a href="#" data-part="a"' + (S.part === 'a' ? ' aria-current="true"' : '') + '>' + T.ap + '</a>';
+      var qt = E ? D.qen[S.p - 1] : D.q[S.p - 1];
+      $('paper').innerHTML = S.part === 'q'
+        ? '<span class="qlabel">' + T.qp + '</span><span>「' + qt + '」</span>'
+        : '<span class="qlabel">' + T.ask + '</span><span class="qref">「' + qt + '」</span><span class="hint">' + T.free + '</span>';
+    } else {
+      tg.style.display = 'none';
+      $('paper').innerHTML = D.s1[S.p].map(function (l) { return l[0] === 'cue' ? '<span class="cue">♪ ' + (E ? l[2] : l[1]) + '</span>' : '<span>' + ph(E ? l[2] : l[1]) + '</span>'; }).join('');
+    }
+    $('paper').scrollTop = 0;
+    dock();
+    ['reset', 'nomic', 'over'].forEach(function (k) { $('d-' + k).style.display = dlg === k ? '' : 'none'; });
+    $('d-reset-p').textContent = E ? 'The recording for page ' + S.p + ' will be deleted and the page will be unrecorded.' : S.p + 'ページの音声が削除され、未録音の状態に戻ります。';
+  }
+
+  function tri(lc, lv, rv, rc, frac, btn, lbl, rec) {
+    var C = 2 * Math.PI * 46, off = C * (1 - Math.min(frac, 1));
+    return '<div class="tri"><div class="side"><span class="cap">' + (rec ? '<span class="dot-rec"></span>' : '') + lc + '</span><b>' + lv + '</b></div>' +
+      '<div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" class="trk"/><circle cx="50" cy="50" r="46" class="arc" stroke-dasharray="' + C + '" stroke-dashoffset="' + off + '"/></svg>' + btn + '</div>' +
+      '<div class="side r"><b class="' + (rec ? 'live' : '') + '">' + rv + '</b><span class="cap">' + rc + '</span></div></div>' +
+      '<span class="lbl">' + lbl + '</span>';
+  }
+
+  function dock() {
+    var d = $('dock'), left = LIMIT - S.used - (S.st === 'recording' ? S.t : 0), h = '';
+    d.className = 'dock' + (S.st === 'recording' ? ' rec' : '');
+    if (S.st === 'idle') {
+      h = '<div class="tcard"><div class="info"><span class="l">' + T.left + ' ' + mmss(left) + '</span><span class="r">' + mmss(S.used) + ' <small>/ ' + mmss(LIMIT) + '</small></span></div>' +
+          '<span class="bar"><span style="width:' + (S.used / LIMIT * 100) + '%"></span></span></div>' +
+          '<div class="ctl"><a class="rbtn" id="go" href="#" aria-label="' + T.start + '">' + I.mic + '</a><span class="lbl">' + T.start + '</span></div>';
+    } else if (S.st === 'recording') {
+      h = '<div class="tcard"><div class="info"><span class="l"><span class="dot-rec"></span>' + T.recing + ' ' + mmss(left) + '</span><span class="r">' + mmss(S.t) + '</span></div>' +
+          '<span class="bar"><span style="width:' + ((S.used + S.t) / LIMIT * 100) + '%;background:#FF7A6B"></span></span></div>' +
+          '<div class="ctl"><a class="rbtn stop" id="halt" href="#" aria-label="' + T.stop + '">' + I.stop + '</a><span class="lbl">' + T.stop + '</span></div>';
+    } else {
+      var pl = S.st === 'playing', last = S.p === 13;
+      var nextLbl = last ? T.finish : T.next;
+      var lab = pl ? T.playing : (c.sc === 2 ? T.recd : T.thisp);
+      var wv = ''; for (var k = 0; k < 28; k++) { var hh = 6 + Math.round(Math.abs(Math.sin(k * 1.7 + S.p)) * 18); wv += '<i style="height:' + hh + 'px" class="' + (pl && k / 28 < S.t / S.dur ? 'on' : '') + '"></i>'; }
+      h = '<div class="player"><a class="pbtn" id="pp" href="#" aria-label="' + (pl ? T.pause : T.play) + '">' + (pl ? I.stop.replace('width="28" height="28"', 'width="20" height="20"') : I.play) + '</a>' +
+          '<div class="pmid"><div class="info"><span class="l">' + lab + '</span><span class="r">' + mmss(pl ? S.t : 0) + ' <small>/ ' + mmss(S.dur) + '</small></span></div><div class="wave">' + wv + '</div></div>' +
+          '<a class="rt" id="rt" href="#" aria-label="' + T.retake + '">' + I.retry + '<span>' + T.retake + '</span></a></div>' +
+          '<a class="btn" id="nx" href="#">' + nextLbl + I.skip + '</a>';
+    }
+    d.innerHTML = h;
+  }
+
+  function stopTimer() { if (S.timer) clearInterval(S.timer); S.timer = null; }
+  function nextPage() {
+    stopTimer();
+    if (S.p === 13) {
+      location.href = L(c.sc === 1 ? '08b.html' : (S.part === 'q' ? '09done.html' : '09done.html?part=a'));
+      return;
+    }
+    S.p++; S.st = S.p <= S.rec ? 'done' : 'idle'; S.t = 0; S.dur = 20 + (S.p * 7) % 30; render();
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href="#"], [data-p], [data-part], [data-close]');
+    if (!a) return;
+    e.preventDefault();
+    if (a.dataset.p) { stopTimer(); S.p = +a.dataset.p; S.st = S.p <= S.rec ? 'done' : 'idle'; S.t = 0; render(); return; }
+    if (a.dataset.part) { stopTimer(); S.part = a.dataset.part; S.st = 'idle'; S.t = 0; render(); return; }
+    if (a.dataset.close) { var k = a.dataset.close; dlg = null; if (k === 'reset-ok') { S.st = 'idle'; S.rec = Math.min(S.rec, S.p - 1); } render(); return; }
+    switch (a.id) {
+      case 'go': S.st = 'recording'; S.t = 0; render(); S.timer = setInterval(function () { S.t++; dock(); }, 1000); break;
+      case 'halt': stopTimer(); S.dur = Math.max(S.t, 1); S.used += S.t; S.st = 'done'; S.rec = Math.max(S.rec, S.p); S.t = 0; render(); break;
+      case 'pp':
+        if (S.st === 'playing') { stopTimer(); S.st = 'done'; S.t = 0; dock(); }
+        else { S.st = 'playing'; S.t = 0; dock(); S.timer = setInterval(function () { S.t++; if (S.t >= S.dur) { stopTimer(); S.st = 'done'; S.t = 0; } dock(); }, 1000); }
+        break;
+      case 'rt': stopTimer(); if (S.st === 'playing') S.st = 'done'; dlg = 'reset'; render(); break;
+      case 'nx': nextPage(); break;
+    }
+  });
+  render();
+})();
+</script>
+</main>
+<script src="assets/canoe.js?v=1797590886"></script>
+</body>
+</html>

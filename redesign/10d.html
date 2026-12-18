@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=375">
+<title>10d 接続する絵本を選択 · Canoe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=EB+Garamond:wght@400;500;600&family=Nunito:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/canoe.css?v=1797590886">
+</head>
+<body>
+<main class="s bg-flat" style="padding:64px 16px 40px;gap:0">
+  <div class="sb" aria-hidden="true"><span>9:41</span><span class="sb-ic"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.4 0 4.6.9 6.2 2.5l1.2-1.2A10.4 10.4 0 0 0 8 .4 10.4 10.4 0 0 0 .6 3.5l1.2 1.2A8.7 8.7 0 0 1 8 2.2zm0 3.4c1.5 0 2.8.6 3.8 1.5L13 5.9A7 7 0 0 0 8 3.8a7 7 0 0 0-5 2.1l1.2 1.2A5.3 5.3 0 0 1 8 5.6zM8 9l2-2a2.9 2.9 0 0 0-4 0z"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2"/><rect x="24" y="4" width="1.5" height="4" rx=".75" opacity=".4"/></svg></span></div>
+  <div class="hi" aria-hidden="true"></div>
+  <div class="radar" aria-hidden="true"><i></i><i></i><i></i><span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5.64014 18.64L17.9901 7.31998C18.5001 6.84998 18.4901 6.09997 17.9501 5.64997L14.1001 2.43998C13.1001 1.60998 12.2801 1.98998 12.2801 3.28998V20.71C12.2801 22.01 13.1001 22.39 14.1001 21.56L17.9501 18.35C18.4901 17.9 18.5001 17.15 17.9901 16.68L5.64014 5.35996" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span></div>
+  <h1 class="heading-m" style="color:var(--primary-light);margin-top:24px" data-en="Choose the book to connect">接続する絵本を選んでください</h1>
+  <p class="body-m muted" style="margin-top:8px" data-en="Books nearby are listed from the strongest signal. Your own book is usually at the top.">近くにある絵本が、電波の強い順に表示されます。お手元の絵本は、いちばん上に表示されることが多いです。</p>
+  <section style="display:flex;flex-direction:column;gap:12px;margin-top:24px">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <h2 class="title-m" data-en="Books found">見つかった絵本</h2>
+      <span class="label-s muted searching"><span class="spin"></span><span data-en="Searching…">探しています…</span></span>
+    </div>
+    <div class="devlist" id="devs">
+      <div class="empty" data-view="search"><span class="spin"></span><span class="body-m muted" data-en="Searching for books nearby…">近くの絵本を探しています…</span></div>
+      <div data-view="found" style="display:flex;flex-direction:column;gap:8px"><a class="dev" href="10d.html?s=pair"><span class="txic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 16.7399V4.66994C22 3.46994 21.02 2.57994 19.83 2.67994H19.77C17.67 2.85994 14.48 3.92994 12.7 5.04994L12.53 5.15994C12.24 5.33994 11.76 5.33994 11.47 5.15994L11.22 5.00994C9.44 3.89994 6.26 2.83994 4.16 2.66994C2.97 2.56994 2 3.46994 2 4.65994V16.7399C2 17.6999 2.78 18.5999 3.74 18.7199L4.03 18.7599C6.2 19.0499 9.55 20.1499 11.47 21.1999L11.51 21.2199C11.78 21.3699 12.21 21.3699 12.47 21.2199C14.39 20.1599 17.75 19.0499 19.93 18.7599L20.26 18.7199C21.22 18.5999 22 17.6999 22 16.7399Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M12 5.48999V20.49" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M7.75 8.48999H5.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M8.5 11.49H5.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span><span class="title-m" style="flex:1">Canoe-A1B2</span><span class="sig l3"><i></i><i></i><i></i></span><span class="label-s muted" style="width:40px;text-align:right" data-en="Strong">強</span></a><a class="dev" href="10d.html?s=pair"><span class="txic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 16.7399V4.66994C22 3.46994 21.02 2.57994 19.83 2.67994H19.77C17.67 2.85994 14.48 3.92994 12.7 5.04994L12.53 5.15994C12.24 5.33994 11.76 5.33994 11.47 5.15994L11.22 5.00994C9.44 3.89994 6.26 2.83994 4.16 2.66994C2.97 2.56994 2 3.46994 2 4.65994V16.7399C2 17.6999 2.78 18.5999 3.74 18.7199L4.03 18.7599C6.2 19.0499 9.55 20.1499 11.47 21.1999L11.51 21.2199C11.78 21.3699 12.21 21.3699 12.47 21.2199C14.39 20.1599 17.75 19.0499 19.93 18.7599L20.26 18.7199C21.22 18.5999 22 17.6999 22 16.7399Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M12 5.48999V20.49" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M7.75 8.48999H5.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M8.5 11.49H5.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span><span class="title-m" style="flex:1">Canoe-E5F6</span><span class="sig l2"><i></i><i></i><i></i></span><span class="label-s muted" style="width:40px;text-align:right" data-en="Medium">中</span></a><a class="dev" href="10d.html?s=pair"><span class="txic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 16.7399V4.66994C22 3.46994 21.02 2.57994 19.83 2.67994H19.77C17.67 2.85994 14.48 3.92994 12.7 5.04994L12.53 5.15994C12.24 5.33994 11.76 5.33994 11.47 5.15994L11.22 5.00994C9.44 3.89994 6.26 2.83994 4.16 2.66994C2.97 2.56994 2 3.46994 2 4.65994V16.7399C2 17.6999 2.78 18.5999 3.74 18.7199L4.03 18.7599C6.2 19.0499 9.55 20.1499 11.47 21.1999L11.51 21.2199C11.78 21.3699 12.21 21.3699 12.47 21.2199C14.39 20.1599 17.75 19.0499 19.93 18.7599L20.26 18.7199C21.22 18.5999 22 17.6999 22 16.7399Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M12 5.48999V20.49" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M7.75 8.48999H5.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M8.5 11.49H5.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span><span class="title-m" style="flex:1">Canoe-C3D4</span><span class="sig l1"><i></i><i></i><i></i></span><span class="label-s muted" style="width:40px;text-align:right" data-en="Weak">弱</span></a></div>
+    </div>
+    <p class="body-s muted" data-en="If you can’t find it, check that the book is on and in pairing mode.">見つからないときは、絵本の電源が入り、ペアリングモードになっているか確認してください。</p>
+  </section>
+  <a class="btn-outline" href="10.html" style="margin-top:auto" data-en="Cancel">キャンセル</a>
+
+  <div class="scrim" data-state="pair">
+    <div class="os-alert" role="dialog" aria-labelledby="prT">
+      <div class="os-body">
+        <p class="os-title" id="prT" data-en="Bluetooth Pairing Request">Bluetoothペアリングの要求</p>
+        <p class="os-msg" data-en="“Canoe Moonlight” would like to pair. Enter the code that came with the book.">“Canoe 月明かり”がペアリングを求めています。絵本に付属のコードを入力してください。</p>
+        <input class="os-input" id="code" inputmode="numeric" maxlength="6" aria-label="コード" data-en-label="Code">
+      </div>
+      <div class="os-btns"><a href="10d.html?s=found" data-en="Cancel">キャンセル</a><a href="10f.html" id="pairBtn" data-en="Pair">ペアリング</a></div>
+    </div>
+  </div>
+</main>
+<script>
+(function () {
+  var s = new URLSearchParams(location.search).get('s') || '';
+  var found = s === 'found' || s === 'pair';
+  function view(f) {
+    document.querySelector('[data-view="search"]').style.display = f ? 'none' : '';
+    document.querySelector('[data-view="found"]').style.display = f ? 'flex' : 'none';
+  }
+  view(found);
+  if (!found && window.self === window.top) setTimeout(function () { view(true); }, 2400);
+  var pb = document.getElementById('pairBtn');
+  pb.addEventListener('click', function (e) { if (!document.getElementById('code').value.trim()) { e.preventDefault(); location.href = '10g.html' + (document.documentElement.lang === 'en' ? '?lang=en' : ''); } });
+})();
+</script>
+<script src="assets/canoe.js?v=1797590886"></script>
+</body>
+</html>

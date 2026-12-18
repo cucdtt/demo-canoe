@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>フォント比較 · Canoe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=EB+Garamond:wght@400;500;600&family=Cormorant+Garamond:wght@500;600;700&family=Libre+Caslon+Display&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,0..100,0..1&family=Nunito:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#090A22;color:#F6F1E4;font:14px/1.6 "Zen Kaku Gothic New",sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:40px 16px 64px}
+h1{font:700 32px/40px "Shippori Mincho",serif;margin:0 0 8px} h2{font:700 20px/28px "Shippori Mincho",serif;margin:40px 0 16px}
+.sub{color:#A7A6C4;margin:0} a{color:#D9B46A}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{background:#141739;border-radius:24px;padding:16px;box-shadow:inset 0 0 0 1px #4A4330;display:flex;flex-direction:column;gap:8px}
+.meta{display:flex;gap:8px;align-items:center;font-size:12px;color:#A7A6C4} .meta b{color:#FFEFB8;font-size:16px}
+.badge{background:#FFEFB8;color:#0E1030;border-radius:9999px;padding:0 8px;font-weight:700}
+.note{margin:0;font-size:12px;color:#A7A6C4}
+.demo{background:linear-gradient(180deg,#121546,#0E1030);border-radius:16px;padding:24px 16px;display:flex;flex-direction:column;gap:8px}
+.demo p{margin:0} .btn{margin-top:8px;height:48px;border-radius:9999px;display:flex;align-items:center;justify-content:center;color:#0E1030;background:linear-gradient(180deg,#FFF6D6,#FFEFB8 45%,#F4D688)}
+</style></head><body><div class="wrap">
+<h1>フォント比較</h1><p class="sub">同じ画面要素（02 マイク許可）で比較。サイズ・行間はライブラリのトークンのまま、書体と太さだけ変えています。</p>
+<p class="sub" style="margin-top:8px"><a href="index.html">← プロトタイプ一覧へ</a></p>
+<h2>日本語（決定）</h2><div class="grid"><div class="card"><div class="meta"><b>A</b><span class="badge">採用</span><span>Shippori Mincho 700 + Zen Kaku Gothic New</span></div>
+<p class="note">クラシックな明朝。端正で上品。</p>
+<div class="demo">
+<p style="font:700 24px/32px 'Shippori Mincho',serif;color:#F2D898">マイクへのアクセスを<br>許可してください</p>
+<p style="font:700 18px/24px 'Shippori Mincho',serif;color:#F6F1E4">月明かり</p>
+<p style="font:400 14px/20px 'Zen Kaku Gothic New',sans-serif;color:#A7A6C4">マイクは朗読音声の録音にのみ使用します。<br>許可しなかった場合も、あとから端末の設定で変更できます。</p>
+<span class="btn" style="font:700 16px/24px 'Zen Kaku Gothic New',sans-serif">マイクを許可する</span>
+</div></div></div>
+<h2>English — 細めのセリフ</h2><div class="grid"><div class="card"><div class="meta"><b>A</b><span class="badge">おすすめ</span><span>EB Garamond 500 + Nunito</span></div>
+<p class="note">Classic book serif with thin strokes. Closest to Shippori Mincho, very readable.</p>
+<div class="demo">
+<p style="font:500 24px/32px 'EB Garamond',serif;color:#F2D898">Please allow access<br>to the microphone</p>
+<p style="font:500 18px/24px 'EB Garamond',serif;color:#F6F1E4">Moonlight</p>
+<p style="font:400 14px/20px 'Nunito',sans-serif;color:#A7A6C4">The microphone is used only to record narration. If you don’t allow it, you can change this later in your device settings.</p>
+<span class="btn" style="font:700 16px/24px 'Nunito',sans-serif">Allow microphone</span>
+</div></div><div class="card"><div class="meta"><b>B</b><span>Cormorant Garamond 600 + Nunito</span></div>
+<p class="note">Elegant, high-contrast, delicate. Small x-height, so titles look a little smaller.</p>
+<div class="demo">
+<p style="font:600 24px/32px 'Cormorant Garamond',serif;color:#F2D898">Please allow access<br>to the microphone</p>
+<p style="font:600 18px/24px 'Cormorant Garamond',serif;color:#F6F1E4">Moonlight</p>
+<p style="font:400 14px/20px 'Nunito',sans-serif;color:#A7A6C4">The microphone is used only to record narration. If you don’t allow it, you can change this later in your device settings.</p>
+<span class="btn" style="font:700 16px/24px 'Nunito',sans-serif">Allow microphone</span>
+</div></div><div class="card"><div class="meta"><b>C</b><span>Libre Caslon Display 400 + Nunito</span></div>
+<p class="note">Old-style display serif. Thin and refined; for large titles only.</p>
+<div class="demo">
+<p style="font:400 24px/32px 'Libre Caslon Display',serif;color:#F2D898">Please allow access<br>to the microphone</p>
+<p style="font:400 18px/24px 'Libre Caslon Display',serif;color:#F6F1E4">Moonlight</p>
+<p style="font:400 14px/20px 'Nunito',sans-serif;color:#A7A6C4">The microphone is used only to record narration. If you don’t allow it, you can change this later in your device settings.</p>
+<span class="btn" style="font:700 16px/24px 'Nunito',sans-serif">Allow microphone</span>
+</div></div><div class="card"><div class="meta"><b>D</b><span class="badge">以前</span><span>Fraunces 500 + Nunito</span></div>
+<p class="note">Soft, quirky serif at a lighter weight than before.</p>
+<div class="demo">
+<p style="font:500 24px/32px 'Fraunces',serif;font-variation-settings:"SOFT" 100,"WONK" 1;color:#F2D898">Please allow access<br>to the microphone</p>
+<p style="font:500 18px/24px 'Fraunces',serif;font-variation-settings:"SOFT" 100,"WONK" 1;color:#F6F1E4">Moonlight</p>
+<p style="font:400 14px/20px 'Nunito',sans-serif;color:#A7A6C4">The microphone is used only to record narration. If you don’t allow it, you can change this later in your device settings.</p>
+<span class="btn" style="font:700 16px/24px 'Nunito',sans-serif">Allow microphone</span>
+</div></div></div>
+</div></body></html>

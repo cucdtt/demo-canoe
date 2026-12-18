@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=375">
+<title>11 転送中 · Canoe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=EB+Garamond:wght@400;500;600&family=Nunito:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/canoe.css?v=1797590886">
+</head>
+<body>
+<main class="s bg-flat" style="padding:80px 16px 40px;align-items:center;text-align:center;gap:0">
+  <div class="sb" aria-hidden="true"><span>9:41</span><span class="sb-ic"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.4 0 4.6.9 6.2 2.5l1.2-1.2A10.4 10.4 0 0 0 8 .4 10.4 10.4 0 0 0 .6 3.5l1.2 1.2A8.7 8.7 0 0 1 8 2.2zm0 3.4c1.5 0 2.8.6 3.8 1.5L13 5.9A7 7 0 0 0 8 3.8a7 7 0 0 0-5 2.1l1.2 1.2A5.3 5.3 0 0 1 8 5.6zM8 9l2-2a2.9 2.9 0 0 0-4 0z"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2"/><rect x="24" y="4" width="1.5" height="4" rx=".75" opacity=".4"/></svg></span></div>
+  <div class="hi" aria-hidden="true"></div>
+  <div class="txring">
+    <svg viewBox="0 0 224 224" aria-hidden="true"><circle cx="112" cy="112" r="104" class="trk"/><circle cx="112" cy="112" r="104" class="arc" id="arc" stroke-dasharray="653.5" stroke-dashoffset="233.4"/></svg>
+    <span class="cov"><img src="assets/book_cover.jpg" alt="絵本の表紙" data-en-alt="Book cover"></span>
+  </div>
+  <h1 class="heading-m" style="color:var(--primary-light);margin-top:32px" data-en="Sending to the book">絵本へ転送しています</h1>
+  <p style="margin-top:8px"><b class="txcount" id="n">9</b><span class="body-m muted"> / 14<span data-en=" files">ファイル</span></span></p>
+  <p class="body-s muted" style="margin-top:4px"><span id="c">10</span><span data-en=" — sending this file…"> ファイル目を転送中…</span></p>
+  <div class="note" style="margin-top:24px;text-align:left"><span style="color:var(--primary-light);flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M12 8V13" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M11.9945 16H12.0035" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span><span data-en="Don’t close the app until sending is finished, and keep the book near your smartphone.">転送が終わるまでアプリを閉じず、絵本をスマートフォンの近くに置いてください。</span></div>
+  <a class="btn-outline" href="11.html?s=confirm" style="align-self:stretch;margin-top:auto" data-en="Stop sending">転送を中止</a>
+
+  <div class="scrim" data-state="confirm">
+    <div class="dialog" role="alertdialog" aria-labelledby="cfT">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <h2 class="title-l" id="cfT" data-en="Stop sending?">転送を中止しますか？</h2>
+        <p class="body-m muted" data-en="If you stop now, this transfer won’t be completed.">途中で中止すると、今回の転送は完了しません。</p>
+      </div>
+      <div style="align-self:stretch;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+        <a class="btn" style="padding:0 16px" href="11.html" data-en="Keep going">続ける</a>
+        <a class="btn-danger" href="11.html?s=stopped" data-en="Stop">中止する</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="scrim" data-state="stopped">
+    <div class="dialog" role="dialog" aria-labelledby="stT">
+      <span style="width:64px;height:64px;flex:none;border-radius:9999px;background:var(--surface-container);color:var(--primary-light);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px #D9B46A66"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.3 21H14.7C19.2 21 21 19.2 21 14.7V9.3C21 4.8 19.2 3 14.7 3H9.3C4.8 3 3 4.8 3 9.3V14.7C3 19.2 4.8 21 9.3 21Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <h2 class="title-l" id="stT" data-en="Sending stopped">転送を中止しました</h2>
+        <p class="body-m muted" data-en="This transfer was not completed.<br>To send again, start over from the Send screen.">今回の転送は完了していません。<br>もう一度転送するときは、<br>転送画面からやり直してください。</p>
+      </div>
+      <div style="align-self:stretch;display:flex;flex-direction:column;gap:12px">
+        <a class="btn" href="10.html" data-en="Back to Send">転送画面に戻る</a>
+        <a class="btn-outline" href="04.html" data-en="Back to Record">録音画面に戻る</a>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+(function () {
+  if (window.self !== window.top || new URLSearchParams(location.search).get('s')) return;
+  var n = 9, C = 653.5;
+  setInterval(function () {
+    if (n >= 14) { location.href = '11b.html' + (document.documentElement.lang === 'en' ? '?lang=en' : ''); return; }
+    n++; document.getElementById('n').textContent = n; document.getElementById('c').textContent = Math.min(n + 1, 14);
+    document.getElementById('arc').setAttribute('stroke-dashoffset', C * (1 - n / 14));
+  }, 900);
+})();
+</script>
+<script src="assets/canoe.js?v=1797590886"></script>
+</body>
+</html>

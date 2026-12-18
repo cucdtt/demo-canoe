@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canoe 再デザイン案</title>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E1030;color:#F6F1E4;font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:40px 16px 64px}
+h1{font:700 32px/40px "Shippori Mincho",serif;margin:0 0 8px}
+p{margin:0;color:#A7A6C4}
+a{color:#D9B46A}
+h2{font:700 20px/28px "Shippori Mincho",serif;margin:40px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:40px 24px}.pair{display:flex;gap:16px}.lang{font-size:12px;color:#A7A6C4}.cell{display:flex;flex-direction:column;gap:4px}
+.item{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#F6F1E4}
+.ph{width:200px;height:433px;border-radius:24px;overflow:hidden;box-shadow:inset 0 0 0 1px #4A4330;background:#090A22}
+.ph iframe{width:375px;height:812px;border:0;transform:scale(calc(200/375));transform-origin:0 0;pointer-events:none}
+.item b{color:#D9B46A;margin-right:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Canoe 再デザイン案 v2</h1>
+  <p>スタイル：絵本「月明かり」の世界観（紺・金・木の質感）× M3 コンポーネントライブラリの規則 · 第1弾：起動時 · 第2弾：録音 · 第3弾：転送 · 第4弾：設定 · 日本語と英語を並べて比較</p>
+  <p style="margin-top:8px"><a href="../index.html">← 画面フローへ戻る</a> · <a href="fonts.html">フォント比較 →</a></p>
+  <h2>起動・初回設定</h2>
+  <div class="grid" id="g"></div>
+  <h2>録音</h2>
+  <div class="grid" id="g2"></div>
+  <h2>転送</h2>
+  <div class="grid" id="g3"></div>
+  <h2>設定</h2>
+  <div class="grid" id="g4"></div>
+</div>
+<script>
+{
+  const list4 = [["12.html","12","設定"],["12.html?s=reset","13","録音データのリセット（シート）"],["12.html?s=reset&scope=all","13","アプリ内のすべて"],["12.html?s=confirm","13","削除の確認"],["12.html?s=deleted","13","削除しました"],["12b.html","12b","ライセンス情報"]];
+  const list3 = [["10.html","10","絵本へ転送"],["10.html?open=0","10","BGMの選択（シート）"],["10.html?open=1","10","録音の選択（シート）"],["10.html?pick=none","10","すべて「変更しない」"],["10.html?pick=s1","10i","シナリオ1指定"],["10a.html","10a","ペアリング案内"],["10a.html?s=os","10b","Bluetoothの許可（OS）"],["10a.html?s=btoff","10c","BluetoothがOFF"],["10d.html","10d","絵本を検索中"],["10d.html?s=found","10d","接続する絵本の選択"],["10d.html?s=pair","10e","ペアリングの要求（OS）"],["10f.html","10f","接続完了"],["10g.html","10g","ペアリング失敗"],["11.html","11","転送中"],["11.html?s=confirm","11","転送中止の確認"],["11.html?s=stopped","11","転送を中止しました"],["11b.html","11b","転送完了"],["11c.html","11c","転送失敗"]];
+  const list2 = [["05.html","05","録音一覧：パート別カード（シナリオ1）"],["05.html?sc=2","05","録音一覧：パート別カード（シナリオ2）"],["05.html?empty=1","05","録音なし（最初の1件）"],["05.html?sc=1&s=new","06","新しく録音（シート）"],["05.html?sc=2&s=new","06","新しく録音・シナリオ2（シート）"],["05.html?sc=1&s=rename","05c","録音名の変更（シート）"],["08.html","08","録音（未録音）"],["08.html?s=recording","08","録音中"],["08.html?s=done","08","録音後"],["08.html?s=playing","08","再生中"],["08.html?s=reset","08","撮り直しの確認"],["08.html?s=nomic","08d","マイク許可なし"],["08.html?s=over","08","録音時間の上限（追加）"],["08.html?p=13&s=done","08","最終ページ"],["08b.html","08b","録音完了"],["08.html?m=mama","08c","録音済みの確認"],["08.html?m=q","09a","質問者パート"],["09done.html","09a","質問者パート完了"],["08.html?m=a","09","回答者パート"],["09done.html?part=a","09","回答者パート完了"],["08.html?m=both","09b","両パート（録音済み）"],["08.html?m=partial","09c","両パート（録音途中）"]];
+  const list = [["00.html","00","スプラッシュ"],["01.html","01","ようこそ"],["02.html","02","マイク許可の案内"],["02.html?s=os","02b","マイク許可（OSダイアログ）"],["02.html?s=denied","02c","マイク未許可"],["03.html","03","絵本選択（初回起動）"],["03.html?s=tab","03","絵本を切り替える（タブ）"],["04.html","04","ホーム（声を録音）"]];
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const render = (lst) => lst.map(([u, id, t]) => `<div class="item"><span><b>${esc(id)}</b>${esc(t)}</span><div class="pair">${[["ja","日本語"],["en","English"]].map(([l,n])=>{const v=u+(u.includes("?")?"&":"?")+"lang="+l;return `<a class="cell" href="../index.html#screen/${esc(encodeURIComponent(u))}/${l}"><div class="ph"><iframe src="${esc(v)}" loading="lazy" tabindex="-1" title="${esc(id+" "+n)}"></iframe></div><span class="lang">${n}</span></a>`}).join("")}</div></div>`).join("");
+  document.getElementById("g").innerHTML = render(list);
+  document.getElementById("g2").innerHTML = render(list2);
+  document.getElementById("g3").innerHTML = render(list3);
+  document.getElementById("g4").innerHTML = render(list4);
+}
+</script>
+</body>
+</html>
